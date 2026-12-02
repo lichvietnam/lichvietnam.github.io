@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lịch Âm Dương Việt Nam</title>
+  <meta name="description" content="Lịch âm dương Việt Nam: ngày âm, Can Chi, Tứ Trụ, 24 tiết khí, giờ hoàng đạo, Trực, đổi ngày âm ⇄ dương. Cài như app, dùng cả khi mất mạng." />
+  <meta name="theme-color" content="#12060a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Lịch Việt" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lịch Âm Dương Việt Nam" />
+  <meta property="og:title" content="Lịch Âm Dương Việt Nam" />
+  <meta property="og:description" content="Xem ngày âm, tiết khí, giờ hoàng đạo, đổi ngày âm ⇄ dương. Cài vào điện thoại như app." />
+  <meta property="og:url" content="https://lichvietnam.github.io/" />
+  <meta property="og:image" content="https://lichvietnam.github.io/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- build {{BUILD}} — file này được tạo bởi build.mjs từ thư mục src/, đừng sửa trực tiếp -->
+  <style>
+{{FONT_CSS}}
+  </style>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+    html, body { margin: 0; background: #12060a; overscroll-behavior-y: none; }
+    input, select, textarea, button { font-family: inherit; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: #c8952a; border-radius: 2px; }
+    .cell { transition: all 0.13s ease; cursor: pointer; }
+    .cell:active { transform: scale(0.93); opacity: 0.85; }
+    .nav-btn { transition: all 0.13s ease; }
+    .nav-btn:active { transform: scale(0.9); }
+    .today-glow { animation: glow 2.5s ease-in-out infinite alternate; }
+    @keyframes glow { from { box-shadow: 0 0 5px #c8952a55; } to { box-shadow: 0 0 16px #e8b545, 0 0 28px #c8952a44; } }
+    .fade-in { animation: fadeIn 0.5s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .slide-up { animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blinkCursor { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+    .blink-cursor { animation: blinkCursor 0.9s steps(1) infinite; }
+    @keyframes glowIn { from { opacity: 0; filter: brightness(0.3); letter-spacing: 4px; } to { opacity: 1; filter: brightness(1); letter-spacing: 1px; } }
+    .splash-text { animation: glowIn 0.7s ease forwards; }
+    @keyframes gradientDrift { 0% { background-position: 20% 20%; } 50% { background-position: 80% 60%; } 100% { background-position: 20% 20%; } }
+    .splash-gradient { animation: gradientDrift 10s ease-in-out infinite; }
+    .btn-press:active { opacity: 0.7; transform: scale(0.97); }
+    .theme-pill { transition: all 0.15s ease; }
+    .theme-pill:active { transform: scale(0.94); }
+    body, .app-root { transition: background 0.35s ease; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>Cần bật JavaScript để xem lịch.</noscript>
+  <script>{{REACT}}</script>
+  <script>{{REACT_DOM}}</script>
+  <script>{{APP}}</script>
+</body>
+</html>

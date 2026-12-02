@@ -1,0 +1,14 @@
+{
+  "name": "lichvietnam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/lich.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "@fontsource/eb-garamond": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0"
+  }
+}
