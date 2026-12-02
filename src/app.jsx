@@ -110,7 +110,8 @@ function LichAmVietNam({
       setTypedLen(count);
       if (count >= greeting.length) clearInterval(typer);
     }, stepMs);
-    const fadeTimer = setTimeout(() => setSplashPhase("fadeout"), 2300);
+    // Dùng dạng hàm: nếu người dùng đã chạm bỏ qua thì không đưa màn chào quay lại
+    const fadeTimer = setTimeout(() => setSplashPhase(p => p === "typing" ? "fadeout" : p), 2300);
     const doneTimer = setTimeout(() => setSplashPhase("done"), 3000);
     return () => {
       clearInterval(typer);
@@ -172,7 +173,14 @@ function LichAmVietNam({
   };
   if (splashPhase !== "done") {
     return (
-      <div onClick={() => setSplashPhase("done")} style={{ position: "fixed", inset: 0, zIndex: 9999, overflow: "hidden", cursor: "pointer", opacity: splashPhase === "fadeout" ? 0 : 1, transition: "opacity 0.9s ease" }}>
+      <div onClick={e => {
+        // Không gỡ màn chào ngay: giữ lớp phủ thêm chút để cú chạm không "lọt" xuống nút bên dưới
+        e.preventDefault();
+        e.stopPropagation();
+        if (splashPhase !== "typing") return;
+        setSplashPhase("fadeout");
+        setTimeout(() => setSplashPhase("done"), 450);
+      }} style={{ position: "fixed", inset: 0, zIndex: 9999, overflow: "hidden", cursor: "pointer", opacity: splashPhase === "fadeout" ? 0 : 1, transition: "opacity 0.9s ease" }}>
         {splashPhoto && <img src={splashPhoto} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
         <div className="splash-gradient" style={{ position: "absolute", inset: 0, background: splashMood.bg, backgroundSize: "220% 220%", opacity: splashPhoto ? 0.8 : 1 }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 30px" }}>
@@ -723,9 +731,13 @@ function LichAmVietNam({
       marginBottom: "10px"
     }
   }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 220 220",
-    width: "220",
-    height: "220"
+    viewBox: "-40 0 300 220",
+    width: "300",
+    height: "220",
+    style: {
+      maxWidth: "100%",
+      overflow: "visible"
+    }
   }, /*#__PURE__*/React.createElement("circle", {
     cx: "110",
     cy: "110",
@@ -781,8 +793,8 @@ function LichAmVietNam({
       fill: dotColor
     }), (isCardinal || isCurrent) && /*#__PURE__*/React.createElement("text", {
       x: lp.x,
-      y: lp.y,
-      textAnchor: "middle",
+      y: lp.y + 3,
+      textAnchor: lp.x > 140 ? "start" : lp.x < 80 ? "end" : "middle",
       fontSize: "8",
       fill: isCurrent ? theme.gold : theme.textMuted38,
       fontWeight: isCurrent ? 700 : 400
@@ -1156,7 +1168,7 @@ function LichAmVietNam({
         fontSize: "9px",
         lineHeight: 1
       }
-    }, EVENT_KINDS[fam[0].kind].icon), /*#__PURE__*/React.createElement("div", {
+    }, [...new Set(fam.map(ev => EVENT_KINDS[ev.kind].icon))].slice(0, 2).join("")), /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: "15px",
         fontWeight: tod || sel ? 700 : 400,

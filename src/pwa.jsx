@@ -6,14 +6,19 @@ export function registerSW(onUpdate) {
   if (!("serviceWorker" in navigator)) return;
   const okHost = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
   if (!okHost) return;
-  let reloading = false;
+  // Chỉ tải lại khi người dùng bấm "Có bản mới" — lần cài đầu tiên (clients.claim) không được tự tải lại trang
+  let accepted = false,
+    reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloading) return;
+    if (!accepted || reloading) return;
     reloading = true;
     location.reload();
   });
   navigator.serviceWorker.register("./sw.js").then(reg => {
-    const offer = w => onUpdate(() => w.postMessage("SKIP_WAITING"));
+    const offer = w => onUpdate(() => {
+      accepted = true;
+      w.postMessage("SKIP_WAITING");
+    });
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
     reg.addEventListener("updatefound", () => {
       const w = reg.installing;
